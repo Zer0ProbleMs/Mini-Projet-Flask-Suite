@@ -1,72 +1,94 @@
-{% extends "layout.html" %}
+{% extends 'layout.html' %}
 
 {% block title %}
-    <title>Ajout de Salle de Cours</title>
+    <title>Modification Participant</title>
 {% endblock %}
 
 {% block body %}
-    <h1>Ajout d'une salle de cours</h1>
+<div class="container-fluid">
+    <h1>Ajout d'une Nouvelle Salle de Cours</h1>
+    <h2>Veuillez rentrer les données de la Salle de Cours</h2>
 
-    <div class="container-fluid">
-        <h2>Création d'une nouvelle salle de cours</h2>
-    </div>
 
     <form action="/salle-cours/add" method="post">
         <fieldset>
-            <input type="hidden" name="id" value="{{ (salleCours | map(attribute='id') | max) + 1 }}">
+            <div class="card">
+                <div class="row card-body">
+                    <div class="col">
+                        <div class="mb-3">
+                            <label for="nom_salle" class="form-label">Nom de la Salle</label>
+                            <input type="text" class="form-control" id="nom_salle" name="nom_salle"
+                                   placeholder="Ex: Salle 104..." required>
+                        </div>
 
-            <div class="mb-3">
-                <label for="nomSalle" class="form-label">Nom de la salle de cours<b>*</b></label>
-                <input type="text" class="form-control" id="nomSalle" name="nomSalle" placeholder="Entrez un nom de salle de cours..." required>
+                        <div class="mb-3">
+                            <label for="surface" class="form-label">Surface de la salle en cm²</label>
+                            <input type="number" class="form-control" id="surface" name="surface"
+                                   placeholder="Ex: 100..." min="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nb_max_etudiants" class="form-label">Nombre Maximum d'Étudiants</label>
+                            <input type="number" class="form-control" id="nb_max_etudiants" name="nb_max_etudiants"
+                                   placeholder="Ex: 30" min="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nb_machines" class="form-label">Nombre de Machines</label>
+                            <input type="number" class="form-control" id="nb_machines" name="nb_machines"
+                                   placeholder="Ex: 25" min="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nb_prises_courant" class="form-label">Nombre de Prises</label>
+                            <input type="number" class="form-control" id="nb_prises_courant" name="nb_prises_courant"
+                                   placeholder="Ex: 50" min="0">
+                        </div>
+                    </div>
+
+                    <div class="col">
+
+                        <div class="mb-3">
+                            <label for="etage" class="form-label">Étage</label>
+                            <input type="number" class="form-control" id="etage" name="etage"
+                                   placeholder="Ex: 2" min="0">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="type_salle_id" class="form-label">Nom du Type de Salle <b>*</b></label>
+                            <select class="form-select" name="type_salle_id" id="type_salle_id" required>
+                                <option value="0" selected>Aucun</option>
+                                {% for lt in liste_type %}
+                                    <option value="{{ lt.id_type_salle }}">{{ lt.nom_type_salle }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="batiment" class="form-label">Batîment</label>
+                            <select class="form-select" name="batiment" id="batiment">
+                                <option value="" selected>Aucun</option>
+                                {% for lb in liste_batiment %}
+                                    <option value="{{ lb.batiment }}">{{ lb.batiment }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="photo" class="form-label">Photo</label>
+                            <select class="form-select" name="photo" id="photo">
+                                <option value="" selected>Aucun</option>
+                                {% for lp in liste_photo %}
+                                    <option value="{{ lp.photo }}">{{ lp.photo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
             </div>
-
-            <div class="mb-3">
-                <label for="typeSalle_id" class="form-label">Type de salle<b>*</b></label>
-                <select class="form-select" name="typeSalle_id" id="typeSalle_id" required>
-                    <option value="">Sélectionner un type de salle</option>
-                    {% for unType in typeSalle %}
-                        <option value="{{ unType.id }}">{{ unType.nomTypeSalle }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label for="etage" class="form-label">Étage</label>
-                <input type="number" class="form-control" id="etage" name="etage" placeholder="Entrez l'étage...">
-            </div>
-
-            <div class="mb-3">
-                <label for="batiment" class="form-label">Bâtiment</label>
-                <input type="text" class="form-control" id="batiment" name="batiment" placeholder="Entrez la lettre du bâtiment...">
-            </div>
-
-            <div class="mb-3">
-                <label for="nbMaxEtudiants" class="form-label">Nombre d'étudiants maximum</label>
-                <input type="number" class="form-control" id="nbMaxEtudiants" name="nbMaxEtudiants" placeholder="Entrez le nombre maximum d'étudiants...">
-            </div>
-
-            <div class="mb-3">
-                <label for="surface" class="form-label">Surface de la salle en m²</label>
-                <input type="number" class="form-control" id="surface" name="surface" placeholder="Entrez la surface de la salle...">
-            </div>
-
-            <div class="mb-3">
-                <label for="nbPrisesCourant" class="form-label">Nombre de prises de courant</label>
-                <input type="number" class="form-control" id="nbPrisesCourant" name="nbPrisesCourant" placeholder="Entrez le nombre de prises de courant...">
-            </div>
-
-            <div class="mb-3">
-                <label for="nbMachines" class="form-label">Nombre de machines</label>
-                <input type="number" class="form-control" id="nbMachines" name="nbMachines" placeholder="Entrez le nombre de machines...">
-            </div>
-
-            <div class="mb-3">
-                <label for="photo" class="form-label">Nom du fichier photo</label>
-                <input type="text" class="form-control" id="photo" name="photo" placeholder="Entrez le nom du fichier de la photo...">
-            </div>
-
-            <button class="btn btn-outline-success" type="submit">Ajouter</button>
+            <button class="btn btn-outline-success m-3" type="submit">Enregistrer</button>
         </fieldset>
     </form>
-
+</div>
 {% endblock %}

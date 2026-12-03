@@ -1,43 +1,51 @@
 {% extends "layout.html" %}
 
 {% block title %}
-    <title>Type de Salles</title>
+    <title>Salles de Cours</title>
 {% endblock %}
 
 {% block body %}
 
-    <h1>Page Type de Salle</h1>
+    <h1>Page Salle de Cours</h1>
     <div class="container">
         <a href="/salle-cours/add" class="btn btn-success rounded-3 btn-anim">Ajouter une Salle</a>
         <hr>
-        <table class="table table-hover tableau2 table-striped">
+        <table class="table table-hover tableau2 table-striped table-bordered text-center">
             <thead>
             <tr>
                 <th scope="col">ID</th>
-                <th scope="col">Nom_Salle</th>
-                <th scope="col">Type_Salle_ID</th>
+                <th scope="col">Nom Salle</th>
+                <th scope="col">ID Type</th>
+                <th scope="col">Nom Type Salle</th>
+                <th scope="col">Cours</th>
                 <th scope="col">Surface</th>
-                <th scope="col">Nb_Max_Etudiants</th>
-                <th scope="col">Nb_Machine</th>
+                <th scope="col">Nb Max Étudiants</th>
+                <th scope="col">Nb Machines</th>
                 <th scope="col">Image</th>
                 <th scope="col">Opérations</th>
             </tr>
             </thead>
 
-            <tbody>
+            <tbody class="align-middle">
             <!-- Une boucle qui créer un tableau capable de se rafraichir si une valeur est ajouté ou supprimé -->
-            {% for salle in salleCours %}
+            {% for salle in salles_cours %}
                 <tr>
-                    <th>{{ salle.id }}</th>
-                    <td>{{ salle.nomSalle }}</td>
-                    <td class="cle-etrangere">{{ salle.typeSalle_id }}</td>
+                    <th>{{ salle.id_salle }}</th>
+                    <td>{{ salle.nom_salle }}</td>
+                    <td class="cle-etrangere">{{ salle.type_salle_id }}</td>
+                    <td>{{ salle.nom_type_salle }}</td>
+                    <td>{{ salle.type_cours }}</td>
                     <td>{{ salle.surface }}</td>
-                    <td>{{ salle.nbMaxEtudiants }}</td>
-                    <td>{{ salle.nbMachines }}</td>
-                    <td><img src="/static/images/{{ salle.photo }}" alt="Photo Manquante!" width="178" class="btn-anim rounded"></td>
+                    <td>{{ salle.nb_max_etudiants }}</td>
+                    <td>{{ salle.nb_machines }}</td>
+                    <td><img src="/static/images/{{ salle.photo }}" alt="Image Manquante!" width="150" class="btn-anim rounded"></td>
                     <td>
-                        <a href="/salle-cours/edit?id={{ salle.id }}" class="btn btn-warning rounded-3 btn-anim"> Editer </a>
-                        <a href="/salle-cours/delete?id={{ salle.id }}" class="btn btn-danger rounded-3 btn-anim"> Supprimer </a>
+                        <a href="/salle-cours/edit?id={{ salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-3">
+                            <img src="/static/images/icones/edit_icon.svg" alt="Editer"></a>
+                        <a href="/salle-cours/delete?id={{ salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-3">
+                            <img src="/static/images/icones/delete_icon.svg" alt="Supprimer"></a>
+                        <a href="/salle-cours/etat?id={{ salle.id_salle }}" class="btn btn-info btn-anim p-3 mx-2">
+                            <img src="/static/images/icones/information_icon.svg" alt="Voir Plus" style="width:100%"></a>
                     </td>
                 </tr>
             {% endfor %}

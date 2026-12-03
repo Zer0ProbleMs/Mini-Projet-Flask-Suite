@@ -1,1 +1,1 @@
-python -m flask --debug  --app app  run
+python -m flask --debug  --app app  run --port 6767

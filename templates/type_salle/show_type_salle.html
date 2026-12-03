@@ -6,31 +6,38 @@
 
 {% block body %}
 
-    <h1>Page Type de Salle</h1>
+    <h1>Page Salle de Cours</h1>
     <div class="container">
-        <a href="/type-salle/add" class="btn btn-success rounded-3 btn-anim">Ajouter un type de salle</a>
-        <table class="table table-hover tableau2 table-striped">
+        <a href="/salle-cours/add" class="btn btn-success rounded-3 btn-anim">Ajouter une Salle</a>
+        <hr>
+        <table class="table table-hover tableau2 table-striped table-bordered text-center">
             <thead>
             <tr>
                 <th scope="col">ID</th>
-                <th scope="col">Nom_Type</th>
-                <th scope="col">Type_Cours</th>
+                <th scope="col">Nom Salle</th>
+                <th scope="col">ID Type</th>
+                <th scope="col">Nom Type Salle</th>
                 <th scope="col">Opérations</th>
             </tr>
             </thead>
 
-            <tbody>
+            <tbody class="align-middle">
             <!-- Une boucle qui créer un tableau capable de se rafraichir si une valeur est ajouté ou supprimé -->
-            {% for type in typeSalle %}
-            <tr>
-                <th>{{ type.id }}</th>
-                <td class="cle-etrangere">{{ type.nomTypeSalle }}</td>
-                <td>{{ type.typeCours}}</td>
-                <td>
-                    <a href="/type-salle/edit?id={{ type.id }}" class="btn btn-warning rounded-3 btn-anim"> Editer </a>
-                    <a href="/type-salle/delete?id={{ type.id }}" class="btn btn-danger rounded-3 btn-anim"> Supprimer </a>
-                </td>
-            </tr>
+            {% for type_salle in types_salles %}
+                <tr>
+                    <th>{{ type_salle.id_type_salle }}</th>
+                    <td>{{ type_salle.nom_type_salle }}</td>
+                    <td>{{ type_salle.type_cours }}</td>
+                    <td>{{ type_salle.nb_salles }}</td>
+                    <td>
+                        <a href="/salle-cours/edit?id={{ type_salle.id_salle }}" class="btn btn-warning rounded-3 btn-anim p-4">
+                            <img src="/static/images/icones/edit_icon.svg" alt="Editer"></a>
+                        <a href="/salle-cours/delete?id={{ type_salle.id_salle }}" class="btn btn-danger rounded-3 btn-anim p-4">
+                            <img src="/static/images/icones/delete_icon.svg" alt="Supprimer"></a>
+                        <a href="/salle-cours/etat?id={{ type_salle.id_salle }}" class="btn btn-info btn-anim p-4 mx-2">
+                            <img src="/static/images/icones/information_icon.svg" alt="Voir Plus" style="width:100%"></a>
+                    </td>
+                </tr>
             {% endfor %}
             </tbody>
         </table>

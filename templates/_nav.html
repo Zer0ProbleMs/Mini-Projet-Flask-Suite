@@ -1,29 +1,20 @@
-<nav class="navbar sticky-top navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="/">S1 Projet Flask</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<nav>
+    <a href="/" class="logo">InfoClimat  (S1A2)</a>
+    <ul>
+        <li class="menu-deroulant">
+            <a href="/salle-cours/show">Salles de Cours</a>
+            <ul class="sous-menu">
+                <li><a href="/salle-cours/show">Afficher les Salles de cours (CRUD)</a></li>
+                <li><a href="/salle-cours/etat_global">Etat Global des Salles de Cours</a></li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="/">Accueil</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="/salle-cours/show">Salles de Cours</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="/type-salle/show">Type de Salles</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="/salle-cours/filtre">Filtres</a>
-          </li>
-
-        </ul>
-      </div>
-    </div>
-  </nav>
+            </ul>
+        </li>
+        <li class="menu-deroulant">
+            <a href="/type-salle/show">Types de Salle de cours</a>
+            <ul class="sous-menu">
+                <li><a href="/type-salle/show">Afficher les Types de Salles de Cours (CRUD)</a></li>
+                <li><a href="/type-salle/etat_global">État Global des Types de Salles de Cours</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
